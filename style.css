@@ -283,7 +283,17 @@ th {
   width: 100%;
   max-width: 380px;
 }
-
+.footer {
+  text-align: center;
+  padding: 1.5rem 1rem 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.about-text {
+  color: var(--text);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
 .modal-actions {
   display: flex;
   justify-content: flex-end;

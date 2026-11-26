@@ -21,6 +21,7 @@
     </div>
 
     <div class="nav-actions">
+      <button id="about-nav-btn" class="btn-ghost">About</button>
       <button id="lang-btn" class="btn-outline">አማርኛ</button>
       <button id="admin-nav-btn" class="btn-ghost">Admin</button>
     </div>
@@ -47,7 +48,17 @@
 
       <div id="status-msg" class="status-msg hidden"></div>
     </section>
-
+<!-- About View -->
+    <section id="about-view" class="card hidden">
+      <h2 id="about-title">About WUCSF</h2>
+      <p id="about-lead" class="subtitle">
+        Woldia University Christian Students Fellowship — connecting students in faith, fellowship, and word.
+      </p>
+      <p id="about-body" class="about-text">
+        This portal is dedicated strictly to seminar registration so students can quickly reserve their seat and fellowship leaders can manage attendance smoothly.
+      </p>
+      <button id="back-to-register-btn" class="btn-primary">Back to Registration</button>
+    </section>
     <section id="admin-view" class="card wide hidden">
       <div class="admin-header">
         <div>
@@ -109,7 +120,9 @@
       </div>
     </div>
   </div>
-
+<footer class="footer">
+    <p id="developer-credit">Developed by Geleta Birhanu (Eliyakem Member)</p>
+  </footer>
   <script type="module" src="./js/main.js"></script>
 </body>
 </html>

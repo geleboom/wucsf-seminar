@@ -153,3 +153,16 @@ document.getElementById("search-input").addEventListener("input", (e) => {
 document.getElementById("export-btn").addEventListener("click", () => {
   downloadCSV(allRegistrations);
 });
+function showView(viewId) {
+  ["register-view", "about-view", "admin-view"].forEach((id) => {
+    document.getElementById(id).classList.toggle("hidden", id !== viewId);
+  });
+}
+
+document.getElementById("about-nav-btn").addEventListener("click", () => {
+  showView("about-view");
+});
+
+document.getElementById("back-to-register-btn").addEventListener("click", () => {
+  showView("register-view");
+});
