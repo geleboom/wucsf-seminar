@@ -1,0 +1,104 @@
+export const translations = {
+  en: {
+    orgName: "Woldia University Christian Students Fellowship",
+    eventBadge: "Seminar Registration",
+    langBtn: "አማርኛ",
+    adminBtn: "Admin",
+    formTitle: "Register for Seminar",
+    formSubtitle: "Please enter your full name and phone number to reserve your seat.",
+    labelName: "Full Name",
+    placeholderName: "e.g. Abebe Kebede",
+    labelPhone: "Phone Number",
+    placeholderPhone: "e.g. 0911223344",
+    submitBtn: "Register Now",
+    submitting: "Registering...",
+    successMsg: "Registration successful! God bless you.",
+    duplicateMsg: "This phone number is already registered.",
+    errorMsg: "Something went wrong. Please try again.",
+    adminTitle: "Admin Dashboard",
+    totalRegistered: "Total Registered: ",
+    exportBtn: "Export CSV",
+    logoutBtn: "Exit Admin",
+    adminAddTitle: "+ Manually Add Participant",
+    adminAddBtn: "Add User",
+    searchPlaceholder: "Search by name or phone...",
+    thName: "Full Name",
+    thPhone: "Phone Number",
+    thSource: "Source",
+    thAction: "Action",
+    modalTitle: "Admin Login",
+    modalDesc: "Enter admin passcode to view and manage registrations.",
+    cancelBtn: "Cancel",
+    loginBtn: "Login",
+    wrongPasscode: "Incorrect passcode!",
+    confirmDelete: "Delete this registration?"
+  },
+  am: {
+    orgName: "የወልድያ ዩኒቨርሲቲ ክርስቲያን ተማሪዎች ህብረት",
+    eventBadge: "የሴሚናር ምዝገባ",
+    langBtn: "English",
+    adminBtn: "አስተዳዳሪ",
+    formTitle: "ለሴሚናር ይመዝገቡ",
+    formSubtitle: "ቦታዎን ለማስያዝ እባክዎ ሙሉ ስምዎን እና ስልክ ቁጥርዎን ያስገቡ።",
+    labelName: "ሙሉ ስም",
+    placeholderName: "ለምሳሌ፡ አበበ ከበደ",
+    labelPhone: "ስልክ ቁጥር",
+    placeholderPhone: "ለምሳሌ፡ 0911223344",
+    submitBtn: "አሁን ይመዝገቡ",
+    submitting: "በመመዝገብ ላይ...",
+    successMsg: "ምዝገባዎ በተሳካ ሁኔታ ተጠናቋል! እግዚአብሔር ይባርክዎ።",
+    duplicateMsg: "ይህ ስልክ ቁጥር ቀድሞ ተመዝግቧል።",
+    errorMsg: "ስህተት ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።",
+    adminTitle: "የአስተዳዳሪ ገጽ",
+    totalRegistered: "ጠቅላላ የተመዘገቡ፡ ",
+    exportBtn: "CSV አውርድ",
+    logoutBtn: "ውጣ",
+    adminAddTitle: "+ ተሳታፊ በእጅ ይጨምሩ",
+    adminAddBtn: "ተሳታፊ ጨምር",
+    searchPlaceholder: "በስም ወይም በስልክ ቁጥር ይፈልጉ...",
+    thName: "ሙሉ ስም",
+    thPhone: "ስልክ ቁጥር",
+    thSource: "ምንጭ",
+    thAction: "ተግባር",
+    modalTitle: "የአስተዳዳሪ መግቢያ",
+    modalDesc: "የተመዝጋቢዎችን ዝርዝር ለማየት የይለፍ ቃል ያስገቡ።",
+    cancelBtn: "ሰርዝ",
+    loginBtn: "ግባ",
+    wrongPasscode: "የተሳሳተ የይለፍ ቃል!",
+    confirmDelete: "ይህን ምዝገባ መሰረዝ ይፈልጋሉ?"
+  }
+};
+
+export function applyTranslations(lang, totalCount) {
+  const t = translations[lang];
+  document.getElementById("org-name").textContent = t.orgName;
+  document.getElementById("event-badge").textContent = t.eventBadge;
+  document.getElementById("lang-btn").textContent = t.langBtn;
+  document.getElementById("admin-nav-btn").textContent = t.adminBtn;
+  document.getElementById("form-title").textContent = t.formTitle;
+  document.getElementById("form-subtitle").textContent = t.formSubtitle;
+  document.getElementById("label-name").textContent = t.labelName;
+  document.getElementById("full_name").placeholder = t.placeholderName;
+  document.getElementById("label-phone").textContent = t.labelPhone;
+  document.getElementById("phone_number").placeholder = t.placeholderPhone;
+  document.getElementById("submit-btn").textContent = t.submitBtn;
+
+  document.getElementById("admin-title").textContent = t.adminTitle;
+  document.getElementById("total-count").textContent = t.totalRegistered + totalCount;
+  document.getElementById("export-btn").textContent = t.exportBtn;
+  document.getElementById("logout-btn").textContent = t.logoutBtn;
+  document.getElementById("admin-add-title").textContent = t.adminAddTitle;
+  document.getElementById("admin_full_name").placeholder = t.labelName;
+  document.getElementById("admin_phone_number").placeholder = t.labelPhone;
+  document.getElementById("admin-add-btn").textContent = t.adminAddBtn;
+  document.getElementById("search-input").placeholder = t.searchPlaceholder;
+  document.getElementById("th-name").textContent = t.thName;
+  document.getElementById("th-phone").textContent = t.thPhone;
+  document.getElementById("th-source").textContent = t.thSource;
+  document.getElementById("th-action").textContent = t.thAction;
+
+  document.getElementById("modal-title").textContent = t.modalTitle;
+  document.getElementById("modal-desc").textContent = t.modalDesc;
+  document.getElementById("cancel-btn").textContent = t.cancelBtn;
+  document.getElementById("login-btn").textContent = t.loginBtn;
+}

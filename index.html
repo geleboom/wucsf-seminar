@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WUCSF - Seminar Registration</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="brand">
+      <img src="logo.png" alt="WUCSF Logo" class="logo" onerror="this.style.display='none'; document.getElementById('fallback-logo').style.display='flex';">
+      <div id="fallback-logo" class="fallback-logo" style="display:none;">✝</div>
+      <div>
+        <h1 id="org-name">Woldia University Christian Students Fellowship</h1>
+        <p id="event-badge" class="badge">Seminar Registration</p>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button id="lang-btn" class="btn-outline">አማርኛ</button>
+      <button id="admin-nav-btn" class="btn-ghost">Admin</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="register-view" class="card">
+      <h2 id="form-title">Register for Seminar</h2>
+      <p id="form-subtitle" class="subtitle">Please enter your full name and phone number to reserve your seat.</p>
+
+      <form id="registration-form">
+        <div class="form-group">
+          <label for="full_name" id="label-name">Full Name</label>
+          <input type="text" id="full_name" placeholder="e.g. Abebe Kebede" required />
+        </div>
+
+        <div class="form-group">
+          <label for="phone_number" id="label-phone">Phone Number</label>
+          <input type="tel" id="phone_number" placeholder="e.g. 0911223344" required />
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn-primary">Register Now</button>
+      </form>
+
+      <div id="status-msg" class="status-msg hidden"></div>
+    </section>
+
+    <section id="admin-view" class="card wide hidden">
+      <div class="admin-header">
+        <div>
+          <h2 id="admin-title">Admin Dashboard</h2>
+          <p id="total-count" class="subtitle">Total Registered: 0</p>
+        </div>
+        <div class="admin-controls">
+          <button class="btn-outline" id="export-btn">Export CSV</button>
+          <button class="btn-danger" id="logout-btn">Exit Admin</button>
+        </div>
+      </div>
+
+      <div class="admin-add-box">
+        <h3 id="admin-add-title">+ Manually Add Participant</h3>
+        <form id="admin-add-form" class="inline-form">
+          <input type="text" id="admin_full_name" placeholder="Full Name" required />
+          <input type="tel" id="admin_phone_number" placeholder="Phone Number" required />
+          <button type="submit" id="admin-add-btn" class="btn-primary">Add User</button>
+        </form>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search by name or phone..." />
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th id="th-name">Full Name</th>
+              <th id="th-phone">Phone Number</th>
+              <th id="th-source">Source</th>
+              <th id="th-action">Action</th>
+            </tr>
+          </thead>
+          <tbody id="users-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="admin-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modal-title">Admin Login</h3>
+      <p id="modal-desc" class="subtitle">Enter admin passcode to view and manage registrations.</p>
+      <input type="password" id="admin-passcode" placeholder="Enter passcode" />
+      <div class="modal-actions">
+        <button class="btn-ghost" id="cancel-btn">Cancel</button>
+        <button class="btn-primary" id="login-btn">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
