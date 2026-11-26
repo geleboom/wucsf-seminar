@@ -9,6 +9,19 @@ try {
   console.error("Supabase init error:", err);
 }
 
+export async function fetchSeminarSettings() {
+  if (!db) return { data: null, error: { message: "Database not connected." } };
+  return await db.from("settings").select("*").eq("id", 1).single();
+}
+
+export async function updateSeminarSettings(nameEn, nameAm) {
+  if (!db) return { error: { message: "Database not connected." } };
+  return await db
+    .from("settings")
+    .update({ seminar_name_en: nameEn, seminar_name_am: nameAm })
+    .eq("id", 1);
+}
+
 export async function addRegistration(fullName, phoneNumber, addedBy = "self") {
   if (!db) return { error: { message: "Database not connected." } };
   return await db

@@ -1,15 +1,56 @@
 import { CONFIG } from "./config.js";
-import { addRegistration, fetchRegistrations, removeRegistration } from "./supabase.js";
+import {
+  fetchSeminarSettings,
+  updateSeminarSettings,
+  addRegistration,
+  fetchRegistrations,
+  removeRegistration
+} from "./supabase.js";
 import { translations, applyTranslations } from "./i18n.js";
 import { showStatus, renderTable, downloadCSV } from "./ui.js";
 
 let currentLang = "en";
 let allRegistrations = [];
+let seminarNames = {
+  en: "Seminar Registration",
+  am: "የሴሚናር ምዝገባ"
+};
+
+// Load active seminar name on startup
+async function initApp() {
+  const { data } = await fetchSeminarSettings();
+  if (data) {
+    seminarNames.en = data.seminar_name_en;
+    seminarNames.am = data.seminar_name_am;
+    document.getElementById("seminar_name_en").value = seminarNames.en;
+    document.getElementById("seminar_name_am").value = seminarNames.am;
+  }
+  applyTranslations(currentLang, allRegistrations.length, seminarNames);
+}
+
+initApp();
 
 // Language Toggle
 document.getElementById("lang-btn").addEventListener("click", () => {
   currentLang = currentLang === "en" ? "am" : "en";
-  applyTranslations(currentLang, allRegistrations.length);
+  applyTranslations(currentLang, allRegistrations.length, seminarNames);
+});
+
+// Admin Save Seminar Name
+document.getElementById("seminar-name-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const t = translations[currentLang];
+  const nameEn = document.getElementById("seminar_name_en").value.trim();
+  const nameAm = document.getElementById("seminar_name_am").value.trim();
+
+  const { error } = await updateSeminarSettings(nameEn, nameAm);
+  if (error) {
+    alert(`${t.errorMsg} (${error.message})`);
+  } else {
+    seminarNames = { en: nameEn, am: nameAm };
+    applyTranslations(currentLang, allRegistrations.length, seminarNames);
+    alert(t.seminarSavedMsg);
+  }
 });
 
 // Public Registration Form
@@ -88,12 +129,13 @@ async function handleDelete(id) {
 
 document.getElementById("admin-add-form").addEventListener("submit", async (e) => {
   e.preventDefault();
+  const t = translations[currentLang];
   const fullName = document.getElementById("admin_full_name").value.trim();
   const phoneNumber = document.getElementById("admin_phone_number").value.trim();
 
   const { error } = await addRegistration(fullName, phoneNumber, "admin");
   if (error) {
-    alert(error.code === "23505" ? translations[currentLang].duplicateMsg : translations[currentLang].errorMsg);
+    alert(error.code === "23505" ? t.duplicateMsg : `${t.errorMsg} (${error.message})`);
   } else {
     document.getElementById("admin-add-form").reset();
     refreshDashboard();

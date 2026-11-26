@@ -1,7 +1,7 @@
 export const translations = {
   en: {
     orgName: "Woldia University Christian Students Fellowship",
-    eventBadge: "Seminar Registration",
+    defaultSeminar: "Seminar Registration",
     langBtn: "አማርኛ",
     adminBtn: "Admin",
     formTitle: "Register for Seminar",
@@ -19,6 +19,9 @@ export const translations = {
     totalRegistered: "Total Registered: ",
     exportBtn: "Export CSV",
     logoutBtn: "Exit Admin",
+    adminSeminarTitle: "Seminar Title Settings",
+    saveSeminarBtn: "Save Name",
+    seminarSavedMsg: "Seminar name updated!",
     adminAddTitle: "+ Manually Add Participant",
     adminAddBtn: "Add User",
     searchPlaceholder: "Search by name or phone...",
@@ -35,7 +38,7 @@ export const translations = {
   },
   am: {
     orgName: "የወልድያ ዩኒቨርሲቲ ክርስቲያን ተማሪዎች ህብረት",
-    eventBadge: "የሴሚናር ምዝገባ",
+    defaultSeminar: "የሴሚናር ምዝገባ",
     langBtn: "English",
     adminBtn: "አስተዳዳሪ",
     formTitle: "ለሴሚናር ይመዝገቡ",
@@ -53,6 +56,9 @@ export const translations = {
     totalRegistered: "ጠቅላላ የተመዘገቡ፡ ",
     exportBtn: "CSV አውርድ",
     logoutBtn: "ውጣ",
+    adminSeminarTitle: "የሴሚናር ርዕስ ማስተካከያ",
+    saveSeminarBtn: "ርዕስ አስቀምጥ",
+    seminarSavedMsg: "የሴሚናሩ ስም ተቀይሯል!",
     adminAddTitle: "+ ተሳታፊ በእጅ ይጨምሩ",
     adminAddBtn: "ተሳታፊ ጨምር",
     searchPlaceholder: "በስም ወይም በስልክ ቁጥር ይፈልጉ...",
@@ -69,13 +75,18 @@ export const translations = {
   }
 };
 
-export function applyTranslations(lang, totalCount) {
+export function applyTranslations(lang, totalCount, seminarNames) {
   const t = translations[lang];
+  const activeSeminar =
+    lang === "am"
+      ? seminarNames?.am || t.defaultSeminar
+      : seminarNames?.en || t.defaultSeminar;
+
   document.getElementById("org-name").textContent = t.orgName;
-  document.getElementById("event-badge").textContent = t.eventBadge;
+  document.getElementById("event-badge").textContent = activeSeminar;
   document.getElementById("lang-btn").textContent = t.langBtn;
   document.getElementById("admin-nav-btn").textContent = t.adminBtn;
-  document.getElementById("form-title").textContent = t.formTitle;
+  document.getElementById("form-title").textContent = activeSeminar;
   document.getElementById("form-subtitle").textContent = t.formSubtitle;
   document.getElementById("label-name").textContent = t.labelName;
   document.getElementById("full_name").placeholder = t.placeholderName;
@@ -87,6 +98,8 @@ export function applyTranslations(lang, totalCount) {
   document.getElementById("total-count").textContent = t.totalRegistered + totalCount;
   document.getElementById("export-btn").textContent = t.exportBtn;
   document.getElementById("logout-btn").textContent = t.logoutBtn;
+  document.getElementById("admin-seminar-title").textContent = t.adminSeminarTitle;
+  document.getElementById("save-seminar-btn").textContent = t.saveSeminarBtn;
   document.getElementById("admin-add-title").textContent = t.adminAddTitle;
   document.getElementById("admin_full_name").placeholder = t.labelName;
   document.getElementById("admin_phone_number").placeholder = t.labelPhone;
