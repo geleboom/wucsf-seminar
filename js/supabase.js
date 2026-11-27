@@ -22,11 +22,18 @@ export async function updateSeminarSettings(nameEn, nameAm) {
     .eq("id", 1);
 }
 
-export async function addRegistration(fullName, phoneNumber, addedBy = "self") {
+export async function addRegistration(fullName, phoneNumber, department, addedBy = "self") {
   if (!db) return { error: { message: "Database not connected." } };
   return await db
     .from("registrations")
-    .insert([{ full_name: fullName, phone_number: phoneNumber, added_by: addedBy }]);
+    .insert([
+      {
+        full_name: fullName,
+        phone_number: phoneNumber,
+        department: department,
+        added_by: addedBy
+      }
+    ]);
 }
 
 export async function fetchRegistrations() {

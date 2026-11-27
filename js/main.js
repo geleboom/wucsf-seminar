@@ -16,7 +16,12 @@ let seminarNames = {
   am: "የሴሚናር ምዝገባ"
 };
 
-// Load active seminar name on startup
+function showView(viewId) {
+  ["register-view", "about-view", "admin-view"].forEach((id) => {
+    document.getElementById(id).classList.toggle("hidden", id !== viewId);
+  });
+}
+
 async function initApp() {
   const { data } = await fetchSeminarSettings();
   if (data) {
@@ -30,7 +35,15 @@ async function initApp() {
 
 initApp();
 
-// Language Toggle
+// Navigation & Language Toggle
+document.getElementById("about-nav-btn").addEventListener("click", () => {
+  showView("about-view");
+});
+
+document.getElementById("back-to-register-btn").addEventListener("click", () => {
+  showView("register-view");
+});
+
 document.getElementById("lang-btn").addEventListener("click", () => {
   currentLang = currentLang === "en" ? "am" : "en";
   applyTranslations(currentLang, allRegistrations.length, seminarNames);
@@ -61,12 +74,13 @@ document.getElementById("registration-form").addEventListener("submit", async (e
 
   const fullName = document.getElementById("full_name").value.trim();
   const phoneNumber = document.getElementById("phone_number").value.trim();
+  const department = document.getElementById("department").value;
 
   btn.disabled = true;
   btn.textContent = t.submitting;
   document.getElementById("status-msg").classList.add("hidden");
 
-  const { error } = await addRegistration(fullName, phoneNumber, "self");
+  const { error } = await addRegistration(fullName, phoneNumber, department, "self");
 
   btn.disabled = false;
   btn.textContent = t.submitBtn;
@@ -97,8 +111,7 @@ document.getElementById("login-btn").addEventListener("click", () => {
   const input = document.getElementById("admin-passcode").value;
   if (input === CONFIG.ADMIN_PASSCODE) {
     closeAdminModal();
-    document.getElementById("register-view").classList.add("hidden");
-    document.getElementById("admin-view").classList.remove("hidden");
+    showView("admin-view");
     refreshDashboard();
   } else {
     alert(translations[currentLang].wrongPasscode);
@@ -106,8 +119,7 @@ document.getElementById("login-btn").addEventListener("click", () => {
 });
 
 document.getElementById("logout-btn").addEventListener("click", () => {
-  document.getElementById("admin-view").classList.add("hidden");
-  document.getElementById("register-view").classList.remove("hidden");
+  showView("register-view");
 });
 
 // Dashboard Data & Actions
@@ -132,8 +144,9 @@ document.getElementById("admin-add-form").addEventListener("submit", async (e) =
   const t = translations[currentLang];
   const fullName = document.getElementById("admin_full_name").value.trim();
   const phoneNumber = document.getElementById("admin_phone_number").value.trim();
+  const department = document.getElementById("admin_department").value;
 
-  const { error } = await addRegistration(fullName, phoneNumber, "admin");
+  const { error } = await addRegistration(fullName, phoneNumber, department, "admin");
   if (error) {
     alert(error.code === "23505" ? t.duplicateMsg : `${t.errorMsg} (${error.message})`);
   } else {
@@ -145,24 +158,14 @@ document.getElementById("admin-add-form").addEventListener("submit", async (e) =
 document.getElementById("search-input").addEventListener("input", (e) => {
   const q = e.target.value.toLowerCase();
   const filtered = allRegistrations.filter(
-    (r) => r.full_name.toLowerCase().includes(q) || r.phone_number.toLowerCase().includes(q)
+    (r) =>
+      r.full_name.toLowerCase().includes(q) ||
+      r.phone_number.toLowerCase().includes(q) ||
+      (r.department && r.department.toLowerCase().includes(q))
   );
   renderTable(filtered, handleDelete);
 });
 
 document.getElementById("export-btn").addEventListener("click", () => {
   downloadCSV(allRegistrations);
-});
-function showView(viewId) {
-  ["register-view", "about-view", "admin-view"].forEach((id) => {
-    document.getElementById(id).classList.toggle("hidden", id !== viewId);
-  });
-}
-
-document.getElementById("about-nav-btn").addEventListener("click", () => {
-  showView("about-view");
-});
-
-document.getElementById("back-to-register-btn").addEventListener("click", () => {
-  showView("register-view");
 });

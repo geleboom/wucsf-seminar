@@ -21,6 +21,7 @@ export function renderTable(rows, onDelete) {
       <td>${index + 1}</td>
       <td><strong>${escapeHtml(row.full_name)}</strong></td>
       <td>${escapeHtml(row.phone_number)}</td>
+      <td>${escapeHtml(row.department || "-")}</td>
       <td>${row.added_by === "admin" ? "Admin" : "Self"}</td>
       <td><button class="btn-delete-row" data-id="${row.id}">Delete</button></td>
     `;
@@ -30,9 +31,9 @@ export function renderTable(rows, onDelete) {
 }
 
 export function downloadCSV(rows) {
-  let csv = "No,Full Name,Phone Number,Added By,Registered At\n";
+  let csv = "No,Full Name,Phone Number,Department,Added By,Registered At\n";
   rows.forEach((r, i) => {
-    csv += `${i + 1},"${r.full_name}","${r.phone_number}",${r.added_by},${r.created_at}\n`;
+    csv += `${i + 1},"${r.full_name}","${r.phone_number}","${r.department || ""}",${r.added_by},${r.created_at}\n`;
   });
   const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
   const link = document.createElement("a");

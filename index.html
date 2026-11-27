@@ -43,12 +43,40 @@
           <input type="tel" id="phone_number" placeholder="e.g. 0911223344" required />
         </div>
 
+        <div class="form-group">
+          <label for="department" id="label-dept">Department / Program</label>
+          <select id="department" required>
+            <option value="" disabled selected id="opt-select-dept">-- Select Department / Program --</option>
+            <option value="Freshman" id="opt-freshman">Freshman Student</option>
+            <option value="Remedial" id="opt-remedial">Remedial Student</option>
+            <optgroup label="Faculties / Departments" id="opt-group-depts">
+              <option value="Software Engineering">Software Engineering</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Electrical & Computer Engineering">Electrical & Computer Engineering</option>
+              <option value="Mechanical Engineering">Mechanical Engineering</option>
+              <option value="Civil Engineering">Civil Engineering</option>
+              <option value="Chemical Engineering">Chemical Engineering</option>
+              <option value="Architecture">Architecture</option>
+              <option value="Medicine & Health Sciences">Medicine & Health Sciences</option>
+              <option value="Nursing / Midwifery / Pharmacy">Nursing / Midwifery / Pharmacy</option>
+              <option value="Agriculture & Natural Resources">Agriculture & Natural Resources</option>
+              <option value="Business & Economics">Business & Economics</option>
+              <option value="Natural & Computational Sciences">Natural & Computational Sciences</option>
+              <option value="Social Sciences & Humanities">Social Sciences & Humanities</option>
+              <option value="Law">Law</option>
+              <option value="Other">Other</option>
+            </optgroup>
+          </select>
+        </div>
+
         <button type="submit" id="submit-btn" class="btn-primary">Register Now</button>
       </form>
 
       <div id="status-msg" class="status-msg hidden"></div>
     </section>
-<!-- About View -->
+
+    <!-- About View -->
     <section id="about-view" class="card hidden">
       <h2 id="about-title">About WUCSF</h2>
       <p id="about-lead" class="subtitle">
@@ -59,6 +87,7 @@
       </p>
       <button id="back-to-register-btn" class="btn-primary">Back to Registration</button>
     </section>
+
     <section id="admin-view" class="card wide hidden">
       <div class="admin-header">
         <div>
@@ -70,7 +99,8 @@
           <button class="btn-danger" id="logout-btn">Exit Admin</button>
         </div>
       </div>
-<!-- Admin Seminar Name Settings -->
+
+      <!-- Admin Seminar Name Settings -->
       <div class="admin-add-box">
         <h3 id="admin-seminar-title">Seminar Title Settings</h3>
         <form id="seminar-name-form" class="inline-form">
@@ -79,17 +109,39 @@
           <button type="submit" id="save-seminar-btn" class="btn-primary">Save Name</button>
         </form>
       </div>
+
       <div class="admin-add-box">
         <h3 id="admin-add-title">+ Manually Add Participant</h3>
         <form id="admin-add-form" class="inline-form">
           <input type="text" id="admin_full_name" placeholder="Full Name" required />
           <input type="tel" id="admin_phone_number" placeholder="Phone Number" required />
+          <select id="admin_department" required>
+            <option value="" disabled selected>Department</option>
+            <option value="Freshman">Freshman</option>
+            <option value="Remedial">Remedial</option>
+            <option value="Software Engineering">Software Engineering</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="Electrical & Computer Engineering">Electrical & Computer Engineering</option>
+            <option value="Mechanical Engineering">Mechanical Engineering</option>
+            <option value="Civil Engineering">Civil Engineering</option>
+            <option value="Chemical Engineering">Chemical Engineering</option>
+            <option value="Architecture">Architecture</option>
+            <option value="Medicine & Health Sciences">Medicine & Health Sciences</option>
+            <option value="Nursing / Midwifery / Pharmacy">Nursing / Midwifery / Pharmacy</option>
+            <option value="Agriculture & Natural Resources">Agriculture & Natural Resources</option>
+            <option value="Business & Economics">Business & Economics</option>
+            <option value="Natural & Computational Sciences">Natural & Computational Sciences</option>
+            <option value="Social Sciences & Humanities">Social Sciences & Humanities</option>
+            <option value="Law">Law</option>
+            <option value="Other">Other</option>
+          </select>
           <button type="submit" id="admin-add-btn" class="btn-primary">Add User</button>
         </form>
       </div>
 
       <div class="search-bar">
-        <input type="text" id="search-input" placeholder="Search by name or phone..." />
+        <input type="text" id="search-input" placeholder="Search by name, phone, or department..." />
       </div>
 
       <div class="table-wrapper">
@@ -99,6 +151,7 @@
               <th>#</th>
               <th id="th-name">Full Name</th>
               <th id="th-phone">Phone Number</th>
+              <th id="th-dept">Department</th>
               <th id="th-source">Source</th>
               <th id="th-action">Action</th>
             </tr>
@@ -120,9 +173,11 @@
       </div>
     </div>
   </div>
-<footer class="footer">
+
+  <footer class="footer">
     <p id="developer-credit">Developed by Geleta Birhanu (Eliyakem Member)</p>
   </footer>
+
   <script type="module" src="./js/main.js"></script>
 </body>
 </html>
